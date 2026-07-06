@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter var', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-200 antialiased;
+  background-image:
+    radial-gradient(50rem 26rem at 85% -8%, rgb(99 102 241 / 0.1), transparent 70%),
+    radial-gradient(38rem 20rem at -5% -5%, rgb(16 185 129 / 0.06), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.4);
+}
+
+/* Shared component recipes */
+.card {
+  @apply rounded-2xl border border-zinc-800/80 bg-zinc-900/40;
+}
+.badge {
+  @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-600/20 transition-colors hover:bg-indigo-500 disabled:pointer-events-none disabled:opacity-50;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700/80 bg-zinc-900/60 px-3.5 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200 disabled:pointer-events-none disabled:opacity-50;
+}
+.section-title {
+  @apply mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500;
+}
+.note-error {
+  @apply rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300;
+}
+.stat-pill {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs text-zinc-400;
+}
+.chip {
+  @apply shrink-0 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-200;
+}
+.chip-active {
+  @apply border-indigo-500/60 bg-indigo-500/15 text-indigo-200;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Guru ji */
+.guru-avatar {
+  @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ring-white/15;
+}
+.guru-bubble {
+  @apply relative flex-1 rounded-2xl rounded-tl-sm border border-zinc-800/80 bg-zinc-900/70 px-4 py-3;
+}
+
+@keyframes guru-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.guru-pop {
+  animation: guru-pop 0.35s ease-out;
+}
+
+@keyframes guru-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-4deg);
+  }
+  40% {
+    transform: translateX(3px) rotate(4deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-3deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(3deg);
+  }
+}
+.guru-shake {
+  animation: guru-shake 0.5s ease-in-out;
+}
+
+/* Anime avatar (Viva mode) */
+@keyframes avatar-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  98% {
+    transform: scaleY(0.08);
+  }
+}
+.avatar-blink {
+  animation: avatar-blink 4.2s infinite;
+}
+
+@keyframes avatar-talk {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+.avatar-talk {
+  animation: avatar-talk 0.28s ease-in-out infinite;
+}
+
+.avatar-listen-ring {
+  @apply absolute inset-0 rounded-full;
+  animation: listen-pulse 1.4s ease-out infinite;
+  box-shadow: 0 0 0 0 rgb(99 102 241 / 0.5);
+}
+@keyframes listen-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(99 102 241 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgb(99 102 241 / 0);
+  }
+}
+
+.avatar-bar {
+  @apply inline-block w-1 rounded-full bg-indigo-400;
+  height: 6px;
+  animation: bar-bounce 0.7s ease-in-out infinite;
+}
+@keyframes bar-bounce {
+  0%,
+  100% {
+    height: 5px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease-out;
+}
